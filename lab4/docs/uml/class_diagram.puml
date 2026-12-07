@@ -1,0 +1,79 @@
+﻿@startuml
+title RPG Characters — Class Diagram (Variant 6)
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+abstract class Character {
+    # name_ : string
+    # damageDealt_ : int
+    {static} - totalDamageDealt_ : int
+    {static} - topDamage_ : int
+    {static} - topDamageDealerName_ : string
+
+    + Character(name : string)
+    + Character(other : Character)
+    + operator=(other : Character) : Character&
+    + ~Character()
+    + attack() : int
+    + takeDamage(amount : int) : void
+    + isAlive() : bool
+    + displayInfo() : void
+    + getName() : string
+    + getDamageDealt() : int
+    {static} + getTotalDamageDealt() : int
+    {static} + getTopDamageDealer() : string
+    # recordDamage(amount : int) : void
+}
+
+abstract class LivingCharacter {
+    # health_ : int
+    # maxHealth_ : int
+
+    + LivingCharacter(name, health)
+    + takeDamage(amount : int) : void
+    + isAlive() : bool
+    + heal(amount : int) : void
+    + displayInfo() : void
+}
+
+class Warrior {
+    - attackPower_ : int
+
+    + attack() : int
+    + getAttackPower() : int
+    + displayInfo() : void
+}
+
+class Mage {
+    - magicPower_ : int
+    - mana_ : int
+    - maxMana_ : int
+    - manaCost_ : int
+
+    + attack() : int
+    + restoreMana(amount : int) : void
+    + displayInfo() : void
+}
+
+class Battlemage {
+    + attack() : int
+    + physicalAttack() : int
+    + magicalAttack() : int
+}
+
+Character <|-- LivingCharacter
+LivingCharacter <|-- Warrior
+LivingCharacter <|-- Mage
+Warrior <|-- Battlemage
+Mage <|-- Battlemage
+
+note right of Battlemage
+  Multiple inheritance.
+  Warrior and Mage virtually
+  inherit LivingCharacter.
+  Battlemage shares one
+  LivingCharacter base.
+end note
+
+@enduml

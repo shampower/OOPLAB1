@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <string>
 
+/** @brief Loads character objects from a text file. @param filename Input file path. @return Collection of polymorphic character objects. @throws std::runtime_error If the file or its records are invalid. */
 std::vector<std::unique_ptr<Character>> loadCharacters(
     const std::string& filename
 ) {
@@ -109,6 +110,7 @@ std::vector<std::unique_ptr<Character>> loadCharacters(
     return characters;
 }
 
+/** @brief Displays information about all loaded characters. @param characters Collection of characters. */
 void showAllCharacters(
     const std::vector<std::unique_ptr<Character>>& characters
 ) {
@@ -117,6 +119,7 @@ void showAllCharacters(
     }
 }
 
+/** @brief Performs a battle turn between two characters. @param attacker Attacking character. @param defender Defending character. */
 void battle(Character& attacker, Character& defender) {
     int damage = attacker.attack();
 
@@ -132,6 +135,7 @@ void battle(Character& attacker, Character& defender) {
               << '\n';
 }
 
+/** @brief Runs the RPG character demonstration and tests. @return Zero on success, non-zero on error. */
 int main() {
     try {
         std::cout << "========== ЗАГРУЗКА ПЕРСОНАЖЕЙ ==========\n";
@@ -185,23 +189,23 @@ int main() {
         std::cout << "\n========== ОПЕРАТОР ПРИСВАИВАНИЯ ==========\n";
 
         Mage mage1("MageOne", 100, 40, 100, 20);
-Mage mage2("MageTwo", 80, 20, 50, 10);
+        Mage mage2("MageTwo", 80, 20, 50, 10);
 
-// Уменьшаем ману оригинала
-mage1.attack();
+        // Уменьшаем ману оригинала
+        mage1.attack();
 
-// Присваиваем состояние оригинала копии
-mage2 = mage1;
+        // Присваиваем состояние оригинала копии
+        mage2 = mage1;
 
-// Изменяем только копию
-mage2.takeDamage(20);
-mage2.restoreMana(10);
+        // Изменяем только копию
+        mage2.takeDamage(20);
+        mage2.restoreMana(10);
 
-std::cout << "Оригинал после изменения копии:\n";
-mage1.displayInfo();
+        std::cout << "Оригинал после изменения копии:\n";
+        mage1.displayInfo();
 
-std::cout << "Копия после изменений:\n";
-mage2.displayInfo();
+        std::cout << "Копия после изменений:\n";
+        mage2.displayInfo();
 
         std::cout << "\n========== ДРУЖЕСТВЕННАЯ ФУНКЦИЯ ==========\n";
 
