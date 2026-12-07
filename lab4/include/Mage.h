@@ -3,8 +3,9 @@
 #define MAGE_H
 
 #include "LivingCharacter.h"
+#include "Export.h"
 
-class Mage : public virtual LivingCharacter {
+class RPG_API Mage : public virtual LivingCharacter {
 private:
     int magicPower_;
     int mana_;

@@ -3,8 +3,11 @@
 #define CHARACTER_H
 
 #include <string>
+#include "Export.h"
+class Character;
+RPG_API void showCharacterStats(const Character& character);
 
-class Character {
+class RPG_API Character {
 private:
     std::string name_;
     int damageDealt_;
@@ -17,7 +20,7 @@ protected:
     // Учитывает нанесённый персонажем урон
     void recordDamage(int damage);
 
-friend void showCharacterStats(const Character& character);
+friend RPG_API void showCharacterStats(const Character& character);
 public:
     // Конструктор
     explicit Character(const std::string& name);

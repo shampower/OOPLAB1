@@ -4,7 +4,7 @@
 
 #include "Character.h"
 
-class LivingCharacter : public virtual Character {
+class RPG_API LivingCharacter : public virtual Character {
 private:
     int health_;
     int maxHealth_;

@@ -3,8 +3,9 @@
 #define WARRIOR_H
 
 #include "LivingCharacter.h"
+#include "Export.h"
 
-class Warrior : public virtual LivingCharacter {
+class RPG_API Warrior : public virtual LivingCharacter {
 private:
     int attackPower_;
 

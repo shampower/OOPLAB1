@@ -4,8 +4,9 @@
 
 #include "Warrior.h"
 #include "Mage.h"
+#include "Export.h"
 
-class Battlemage : public Warrior, public Mage {
+class RPG_API Battlemage : public Warrior, public Mage {
 public:
     void displayInfo() const override;
     Battlemage(
