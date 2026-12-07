@@ -17,6 +17,7 @@ protected:
     // Учитывает нанесённый персонажем урон
     void recordDamage(int damage);
 
+friend void showCharacterStats(const Character& character);
 public:
     // Конструктор
     explicit Character(const std::string& name);

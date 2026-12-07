@@ -55,3 +55,11 @@ int Character::getTotalDamageDealt() {
 std::string Character::getTopDamageDealer() {
     return topDamageDealerName_;
 }
+
+#include <iostream>
+
+void showCharacterStats(const Character& character) {
+    std::cout << "Имя: " << character.name_
+              << " | Нанесённый урон: " << character.damageDealt_
+              << '\n';
+}

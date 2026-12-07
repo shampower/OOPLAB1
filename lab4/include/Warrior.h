@@ -9,6 +9,7 @@ private:
     int attackPower_;
 
 public:
+    void displayInfo() const override;
     Warrior(const std::string& name, int maxHealth, int attackPower);
 
     Warrior(const Warrior& other);
