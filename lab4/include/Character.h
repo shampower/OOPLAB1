@@ -32,6 +32,7 @@ public:
     virtual ~Character();
 
     // Чисто виртуальные методы
+    virtual void displayInfo() const = 0;
     virtual int attack() = 0;
     virtual void takeDamage(int damage) = 0;
     virtual bool isAlive() const = 0;

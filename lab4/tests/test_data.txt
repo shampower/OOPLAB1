@@ -1,0 +1,10 @@
+W Arthur 150 30
+W Leon 180 25
+W Ragnar 200 40
+W Conan 170 35
+M Merlin 100 45 120 20
+M Gandalf 130 50 150 25
+M Albus 110 40 100 15
+B Geralt 180 25 35 100 15
+B Vesemir 190 30 40 120 20
+B Yennefer 120 15 55 180 25

@@ -10,7 +10,7 @@ private:
     int maxHealth_;
 
 public:
-    virtual void displayInfo() const;
+    void displayInfo() const override;
     LivingCharacter(const std::string& name, int maxHealth);
 
     LivingCharacter(const LivingCharacter& other);
