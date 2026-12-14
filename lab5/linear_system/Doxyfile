@@ -1,0 +1,8 @@
+PROJECT_NAME           = "OOP Lab 5 - Linear Systems"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = README.md LinearSystem.h main.cpp
+USE_MDFILE_AS_MAINPAGE = README.md
+IMAGE_PATH             = .
+EXTRACT_ALL            = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
