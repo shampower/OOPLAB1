@@ -57,3 +57,19 @@ public:
     using LinearSystemStorage<T, N>::LinearSystemStorage;
 };
 
+/** Multiply both sides of one equation by a finite, nonzero factor. */
+template <typename T, std::size_t N>
+void scaleEquation(LinearSystem<T, N>& system, std::size_t row, T factor) {
+    if (!std::isfinite(factor) || factor == T{}) {
+        throw std::invalid_argument("Scale factor must be finite and nonzero");
+    }
+
+    auto scaledRow = system.coefficients_.at(row);
+    for (T& coefficient : scaledRow) {
+        coefficient *= factor;
+    }
+    const T scaledConstant = system.constants_[row] * factor;
+    system.coefficients_[row] = scaledRow;
+    system.constants_[row] = scaledConstant;
+}
+
