@@ -57,6 +57,23 @@ public:
     using LinearSystemStorage<T, N>::LinearSystemStorage;
 };
 
+/** Three double-precision equations with an expanded determinant for Cramer's rule. */
+template <>
+class LinearSystem<double, 3> : public LinearSystemStorage<double, 3> {
+public:
+    using LinearSystemStorage<double, 3>::LinearSystemStorage;
+
+private:
+    template <typename U>
+    static U determinant(const std::array<std::array<U, 3>, 3>& a) {
+        return a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1])
+             - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+             + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]);
+    }
+
+    friend Vector solve<double, 3>(const LinearSystem<double, 3>& system);
+};
+
 /** Multiply both sides of one equation by a finite, nonzero factor. */
 template <typename T, std::size_t N>
 void scaleEquation(LinearSystem<T, N>& system, std::size_t row, T factor) {
@@ -143,3 +160,40 @@ std::array<T, N> solve(const LinearSystem<T, N>& system) {
     return result;
 }
 
+/** Explicit specialization using Cramer's rule for double, 3. */
+template <>
+inline std::array<double, 3> solve<double, 3>(const LinearSystem<double, 3>& system) {
+    using System = LinearSystem<double, 3>;
+    std::array<std::array<long double, 3>, 3> a{};
+    std::array<long double, 3> b{};
+
+    for (std::size_t row = 0; row < 3; ++row) {
+        long double scale = 0;
+        for (const double coefficient : system.coefficients_[row]) {
+            scale = std::max(scale, std::abs(static_cast<long double>(coefficient)));
+        }
+        if (scale == 0) {
+            throw std::domain_error("System has no unique solution");
+        }
+        for (std::size_t column = 0; column < 3; ++column) {
+            a[row][column] = system.coefficients_[row][column] / scale;
+        }
+        b[row] = system.constants_[row] / scale;
+    }
+
+    const long double det = System::determinant(a);
+    if (std::abs(det) <= 3 * std::numeric_limits<double>::epsilon()) {
+        throw std::domain_error("System has no unique numerical solution");
+    }
+
+    System::Vector result{};
+    for (std::size_t column = 0; column < 3; ++column) {
+        auto replaced = a;
+        for (std::size_t row = 0; row < 3; ++row) {
+            replaced[row][column] = b[row];
+        }
+        result[column] = static_cast<double>(System::determinant(replaced) / det);
+    }
+    ++system.totalSystemsSolved;
+    return result;
+}
