@@ -73,3 +73,14 @@ void scaleEquation(LinearSystem<T, N>& system, std::size_t row, T factor) {
     system.constants_[row] = scaledConstant;
 }
 
+/** Print the augmented matrix, with one equation per line. */
+template <typename T, std::size_t N>
+void printSystem(const LinearSystem<T, N>& system, std::ostream& output) {
+    for (std::size_t row = 0; row < N; ++row) {
+        for (const T coefficient : system.coefficients()[row]) {
+            output << coefficient << ' ';
+        }
+        output << "| " << system.constants()[row] << '\n';
+    }
+}
+
