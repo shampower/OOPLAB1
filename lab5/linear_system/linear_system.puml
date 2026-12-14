@@ -1,0 +1,29 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class "LinearSystemStorage<T, N>" as Storage {
+  - coefficients_ : Matrix
+  - constants_ : Vector
+  - {static} totalSystemsSolved : size_t
+  + {static} getTotalSystemsSolved() : size_t
+}
+class "LinearSystem<T, N>" as System
+class "LinearSystem<double, 3>" as Specialized {
+  - {static} determinant(matrix)
+}
+class "File input" as Input <<functions>> {
+  + readSystem<T>(input)
+}
+class "Operations" as Operations <<functions>> {
+  + solve<T, N>(system)
+  + solve<double, 3>(system)
+  + printSystem<T, N>(system, output)
+  + scaleEquation<T, N>(system, row, factor)
+}
+Storage <|-- System
+Storage <|-- Specialized : T = double, N = 3
+Input ..> System : constructs
+Operations ..> System : Gauss
+Operations ..> Specialized : Cramer
+Operations ..> Storage : friend access
+@enduml
